@@ -145,6 +145,19 @@ type CenAlertEvents {
   impact: Float!
   cause: String!
   reportedBy: String!
+  category: String
+  title: String
+  description: String
+  justification: String
+  affectedServices: [String!]!
+  sources: [CenAlertSource!]!
+  labelMatched: Boolean!
+  matchDistanceDays: Int
+}
+
+type CenAlertSource {
+  name: String!
+  url: String!
 }
 
 input FilterHyperquack {

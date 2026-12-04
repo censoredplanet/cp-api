@@ -138,3 +138,7 @@ models:
   CenAlertEvents:
     model:
       - github.com/censoredplanet/cp-api/internal/entities.CenAlertEvents
+  
+  CenAlertSource:
+    model:
+      - github.com/censoredplanet/cp-api/internal/entities.CenAlertSource
