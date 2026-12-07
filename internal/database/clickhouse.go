@@ -321,7 +321,7 @@ func (ch clickHouseRepository) CenAlertEvents(ctx context.Context, columns strin
 		"SELECT %s FROM cenalert.events WHERE start <= ? AND `end` >= ?",
 		columns,
 	)
-	params := []any{startDate, endDate}
+	params := []any{endDate, startDate}
 
 	if country != nil {
 		query += " AND country = ?"
