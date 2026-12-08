@@ -51,13 +51,26 @@ type DirectiveRoot struct {
 
 type ComplexityRoot struct {
 	CenAlertEvents struct {
-		Cause      func(childComplexity int) int
-		Country    func(childComplexity int) int
-		EndDate    func(childComplexity int) int
-		Impact     func(childComplexity int) int
-		Peak       func(childComplexity int) int
-		ReportedBy func(childComplexity int) int
-		StartDate  func(childComplexity int) int
+		AffectedServices  func(childComplexity int) int
+		Category          func(childComplexity int) int
+		Cause             func(childComplexity int) int
+		Country           func(childComplexity int) int
+		Description       func(childComplexity int) int
+		EndDate           func(childComplexity int) int
+		Impact            func(childComplexity int) int
+		Justification     func(childComplexity int) int
+		LabelMatched      func(childComplexity int) int
+		MatchDistanceDays func(childComplexity int) int
+		Peak              func(childComplexity int) int
+		ReportedBy        func(childComplexity int) int
+		Sources           func(childComplexity int) int
+		StartDate         func(childComplexity int) int
+		Title             func(childComplexity int) int
+	}
+
+	CenAlertSource struct {
+		Name func(childComplexity int) int
+		URL  func(childComplexity int) int
 	}
 
 	CenAlertTimeSeries struct {
@@ -270,6 +283,18 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 	_ = ec
 	switch typeName + "." + field {
 
+	case "CenAlertEvents.affectedServices":
+		if e.complexity.CenAlertEvents.AffectedServices == nil {
+			break
+		}
+
+		return e.complexity.CenAlertEvents.AffectedServices(childComplexity), true
+	case "CenAlertEvents.category":
+		if e.complexity.CenAlertEvents.Category == nil {
+			break
+		}
+
+		return e.complexity.CenAlertEvents.Category(childComplexity), true
 	case "CenAlertEvents.cause":
 		if e.complexity.CenAlertEvents.Cause == nil {
 			break
@@ -282,6 +307,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.complexity.CenAlertEvents.Country(childComplexity), true
+	case "CenAlertEvents.description":
+		if e.complexity.CenAlertEvents.Description == nil {
+			break
+		}
+
+		return e.complexity.CenAlertEvents.Description(childComplexity), true
 	case "CenAlertEvents.endDate":
 		if e.complexity.CenAlertEvents.EndDate == nil {
 			break
@@ -294,6 +325,24 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.complexity.CenAlertEvents.Impact(childComplexity), true
+	case "CenAlertEvents.justification":
+		if e.complexity.CenAlertEvents.Justification == nil {
+			break
+		}
+
+		return e.complexity.CenAlertEvents.Justification(childComplexity), true
+	case "CenAlertEvents.labelMatched":
+		if e.complexity.CenAlertEvents.LabelMatched == nil {
+			break
+		}
+
+		return e.complexity.CenAlertEvents.LabelMatched(childComplexity), true
+	case "CenAlertEvents.matchDistanceDays":
+		if e.complexity.CenAlertEvents.MatchDistanceDays == nil {
+			break
+		}
+
+		return e.complexity.CenAlertEvents.MatchDistanceDays(childComplexity), true
 	case "CenAlertEvents.peak":
 		if e.complexity.CenAlertEvents.Peak == nil {
 			break
@@ -306,12 +355,37 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.complexity.CenAlertEvents.ReportedBy(childComplexity), true
+	case "CenAlertEvents.sources":
+		if e.complexity.CenAlertEvents.Sources == nil {
+			break
+		}
+
+		return e.complexity.CenAlertEvents.Sources(childComplexity), true
 	case "CenAlertEvents.startDate":
 		if e.complexity.CenAlertEvents.StartDate == nil {
 			break
 		}
 
 		return e.complexity.CenAlertEvents.StartDate(childComplexity), true
+	case "CenAlertEvents.title":
+		if e.complexity.CenAlertEvents.Title == nil {
+			break
+		}
+
+		return e.complexity.CenAlertEvents.Title(childComplexity), true
+
+	case "CenAlertSource.name":
+		if e.complexity.CenAlertSource.Name == nil {
+			break
+		}
+
+		return e.complexity.CenAlertSource.Name(childComplexity), true
+	case "CenAlertSource.url":
+		if e.complexity.CenAlertSource.URL == nil {
+			break
+		}
+
+		return e.complexity.CenAlertSource.URL(childComplexity), true
 
 	case "CenAlertTimeSeries.country":
 		if e.complexity.CenAlertTimeSeries.Country == nil {
@@ -1373,6 +1447,19 @@ type CenAlertEvents {
   impact: Float!
   cause: String!
   reportedBy: String!
+  category: String
+  title: String
+  description: String
+  justification: String
+  affectedServices: [String!]!
+  sources: [CenAlertSource!]!
+  labelMatched: Boolean!
+  matchDistanceDays: Int
+}
+
+type CenAlertSource {
+  name: String!
+  url: String!
 }
 
 input FilterHyperquack {
@@ -1400,7 +1487,7 @@ input FilterDashboard {
 
 """Inclusive date range. Dates must be in YYYY-MM-DD."""
 input DateRange {
-  """Start date (YYYY-MM-DD)."""
+  """Format YYYY-MM-DD."""
   startDate: Date!
   """End date (YYYY-MM-DD)."""
   endDate:   Date!
@@ -1801,6 +1888,302 @@ func (ec *executionContext) _CenAlertEvents_reportedBy(ctx context.Context, fiel
 func (ec *executionContext) fieldContext_CenAlertEvents_reportedBy(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "CenAlertEvents",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type String does not have child fields")
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _CenAlertEvents_category(ctx context.Context, field graphql.CollectedField, obj *entities.CenAlertEvents) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_CenAlertEvents_category,
+		func(ctx context.Context) (any, error) {
+			return obj.Category, nil
+		},
+		nil,
+		ec.marshalOString2ᚖstring,
+		true,
+		false,
+	)
+}
+
+func (ec *executionContext) fieldContext_CenAlertEvents_category(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "CenAlertEvents",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type String does not have child fields")
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _CenAlertEvents_title(ctx context.Context, field graphql.CollectedField, obj *entities.CenAlertEvents) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_CenAlertEvents_title,
+		func(ctx context.Context) (any, error) {
+			return obj.Title, nil
+		},
+		nil,
+		ec.marshalOString2ᚖstring,
+		true,
+		false,
+	)
+}
+
+func (ec *executionContext) fieldContext_CenAlertEvents_title(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "CenAlertEvents",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type String does not have child fields")
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _CenAlertEvents_description(ctx context.Context, field graphql.CollectedField, obj *entities.CenAlertEvents) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_CenAlertEvents_description,
+		func(ctx context.Context) (any, error) {
+			return obj.Description, nil
+		},
+		nil,
+		ec.marshalOString2ᚖstring,
+		true,
+		false,
+	)
+}
+
+func (ec *executionContext) fieldContext_CenAlertEvents_description(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "CenAlertEvents",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type String does not have child fields")
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _CenAlertEvents_justification(ctx context.Context, field graphql.CollectedField, obj *entities.CenAlertEvents) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_CenAlertEvents_justification,
+		func(ctx context.Context) (any, error) {
+			return obj.Justification, nil
+		},
+		nil,
+		ec.marshalOString2ᚖstring,
+		true,
+		false,
+	)
+}
+
+func (ec *executionContext) fieldContext_CenAlertEvents_justification(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "CenAlertEvents",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type String does not have child fields")
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _CenAlertEvents_affectedServices(ctx context.Context, field graphql.CollectedField, obj *entities.CenAlertEvents) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_CenAlertEvents_affectedServices,
+		func(ctx context.Context) (any, error) {
+			return obj.AffectedServices, nil
+		},
+		nil,
+		ec.marshalNString2ᚕstringᚄ,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_CenAlertEvents_affectedServices(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "CenAlertEvents",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type String does not have child fields")
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _CenAlertEvents_sources(ctx context.Context, field graphql.CollectedField, obj *entities.CenAlertEvents) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_CenAlertEvents_sources,
+		func(ctx context.Context) (any, error) {
+			return obj.Sources, nil
+		},
+		nil,
+		ec.marshalNCenAlertSource2ᚕgithubᚗcomᚋcensoredplanetᚋcpᚑapiᚋinternalᚋentitiesᚐCenAlertSourceᚄ,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_CenAlertEvents_sources(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "CenAlertEvents",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			switch field.Name {
+			case "name":
+				return ec.fieldContext_CenAlertSource_name(ctx, field)
+			case "url":
+				return ec.fieldContext_CenAlertSource_url(ctx, field)
+			}
+			return nil, fmt.Errorf("no field named %q was found under type CenAlertSource", field.Name)
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _CenAlertEvents_labelMatched(ctx context.Context, field graphql.CollectedField, obj *entities.CenAlertEvents) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_CenAlertEvents_labelMatched,
+		func(ctx context.Context) (any, error) {
+			return obj.LabelMatched, nil
+		},
+		nil,
+		ec.marshalNBoolean2bool,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_CenAlertEvents_labelMatched(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "CenAlertEvents",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type Boolean does not have child fields")
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _CenAlertEvents_matchDistanceDays(ctx context.Context, field graphql.CollectedField, obj *entities.CenAlertEvents) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_CenAlertEvents_matchDistanceDays,
+		func(ctx context.Context) (any, error) {
+			return obj.MatchDistanceDays, nil
+		},
+		nil,
+		ec.marshalOInt2ᚖint32,
+		true,
+		false,
+	)
+}
+
+func (ec *executionContext) fieldContext_CenAlertEvents_matchDistanceDays(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "CenAlertEvents",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type Int does not have child fields")
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _CenAlertSource_name(ctx context.Context, field graphql.CollectedField, obj *entities.CenAlertSource) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_CenAlertSource_name,
+		func(ctx context.Context) (any, error) {
+			return obj.Name, nil
+		},
+		nil,
+		ec.marshalNString2string,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_CenAlertSource_name(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "CenAlertSource",
+		Field:      field,
+		IsMethod:   false,
+		IsResolver: false,
+		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return nil, errors.New("field of type String does not have child fields")
+		},
+	}
+	return fc, nil
+}
+
+func (ec *executionContext) _CenAlertSource_url(ctx context.Context, field graphql.CollectedField, obj *entities.CenAlertSource) (ret graphql.Marshaler) {
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		ec.fieldContext_CenAlertSource_url,
+		func(ctx context.Context) (any, error) {
+			return obj.URL, nil
+		},
+		nil,
+		ec.marshalNString2string,
+		true,
+		true,
+	)
+}
+
+func (ec *executionContext) fieldContext_CenAlertSource_url(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	fc = &graphql.FieldContext{
+		Object:     "CenAlertSource",
 		Field:      field,
 		IsMethod:   false,
 		IsResolver: false,
@@ -3988,6 +4371,22 @@ func (ec *executionContext) fieldContext_Query_cenalertEvents(ctx context.Contex
 				return ec.fieldContext_CenAlertEvents_cause(ctx, field)
 			case "reportedBy":
 				return ec.fieldContext_CenAlertEvents_reportedBy(ctx, field)
+			case "category":
+				return ec.fieldContext_CenAlertEvents_category(ctx, field)
+			case "title":
+				return ec.fieldContext_CenAlertEvents_title(ctx, field)
+			case "description":
+				return ec.fieldContext_CenAlertEvents_description(ctx, field)
+			case "justification":
+				return ec.fieldContext_CenAlertEvents_justification(ctx, field)
+			case "affectedServices":
+				return ec.fieldContext_CenAlertEvents_affectedServices(ctx, field)
+			case "sources":
+				return ec.fieldContext_CenAlertEvents_sources(ctx, field)
+			case "labelMatched":
+				return ec.fieldContext_CenAlertEvents_labelMatched(ctx, field)
+			case "matchDistanceDays":
+				return ec.fieldContext_CenAlertEvents_matchDistanceDays(ctx, field)
 			}
 			return nil, fmt.Errorf("no field named %q was found under type CenAlertEvents", field.Name)
 		},
@@ -7691,6 +8090,75 @@ func (ec *executionContext) _CenAlertEvents(ctx context.Context, sel ast.Selecti
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
+		case "category":
+			out.Values[i] = ec._CenAlertEvents_category(ctx, field, obj)
+		case "title":
+			out.Values[i] = ec._CenAlertEvents_title(ctx, field, obj)
+		case "description":
+			out.Values[i] = ec._CenAlertEvents_description(ctx, field, obj)
+		case "justification":
+			out.Values[i] = ec._CenAlertEvents_justification(ctx, field, obj)
+		case "affectedServices":
+			out.Values[i] = ec._CenAlertEvents_affectedServices(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "sources":
+			out.Values[i] = ec._CenAlertEvents_sources(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "labelMatched":
+			out.Values[i] = ec._CenAlertEvents_labelMatched(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "matchDistanceDays":
+			out.Values[i] = ec._CenAlertEvents_matchDistanceDays(ctx, field, obj)
+		default:
+			panic("unknown field " + strconv.Quote(field.Name))
+		}
+	}
+	out.Dispatch(ctx)
+	if out.Invalids > 0 {
+		return graphql.Null
+	}
+
+	atomic.AddInt32(&ec.deferred, int32(len(deferred)))
+
+	for label, dfs := range deferred {
+		ec.processDeferredGroup(graphql.DeferredGroup{
+			Label:    label,
+			Path:     graphql.GetPath(ctx),
+			FieldSet: dfs,
+			Context:  ctx,
+		})
+	}
+
+	return out
+}
+
+var cenAlertSourceImplementors = []string{"CenAlertSource"}
+
+func (ec *executionContext) _CenAlertSource(ctx context.Context, sel ast.SelectionSet, obj *entities.CenAlertSource) graphql.Marshaler {
+	fields := graphql.CollectFields(ec.OperationContext, sel, cenAlertSourceImplementors)
+
+	out := graphql.NewFieldSet(fields)
+	deferred := make(map[string]*graphql.FieldSet)
+	for i, field := range fields {
+		switch field.Name {
+		case "__typename":
+			out.Values[i] = graphql.MarshalString("CenAlertSource")
+		case "name":
+			out.Values[i] = ec._CenAlertSource_name(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
+		case "url":
+			out.Values[i] = ec._CenAlertSource_url(ctx, field, obj)
+			if out.Values[i] == graphql.Null {
+				out.Invalids++
+			}
 		default:
 			panic("unknown field " + strconv.Quote(field.Name))
 		}
@@ -9366,6 +9834,54 @@ func (ec *executionContext) marshalNCenAlertEvents2ᚖgithubᚗcomᚋcensoredpla
 	return ec._CenAlertEvents(ctx, sel, v)
 }
 
+func (ec *executionContext) marshalNCenAlertSource2githubᚗcomᚋcensoredplanetᚋcpᚑapiᚋinternalᚋentitiesᚐCenAlertSource(ctx context.Context, sel ast.SelectionSet, v entities.CenAlertSource) graphql.Marshaler {
+	return ec._CenAlertSource(ctx, sel, &v)
+}
+
+func (ec *executionContext) marshalNCenAlertSource2ᚕgithubᚗcomᚋcensoredplanetᚋcpᚑapiᚋinternalᚋentitiesᚐCenAlertSourceᚄ(ctx context.Context, sel ast.SelectionSet, v []entities.CenAlertSource) graphql.Marshaler {
+	ret := make(graphql.Array, len(v))
+	var wg sync.WaitGroup
+	isLen1 := len(v) == 1
+	if !isLen1 {
+		wg.Add(len(v))
+	}
+	for i := range v {
+		i := i
+		fc := &graphql.FieldContext{
+			Index:  &i,
+			Result: &v[i],
+		}
+		ctx := graphql.WithFieldContext(ctx, fc)
+		f := func(i int) {
+			defer func() {
+				if r := recover(); r != nil {
+					ec.Error(ctx, ec.Recover(ctx, r))
+					ret = nil
+				}
+			}()
+			if !isLen1 {
+				defer wg.Done()
+			}
+			ret[i] = ec.marshalNCenAlertSource2githubᚗcomᚋcensoredplanetᚋcpᚑapiᚋinternalᚋentitiesᚐCenAlertSource(ctx, sel, v[i])
+		}
+		if isLen1 {
+			f(i)
+		} else {
+			go f(i)
+		}
+
+	}
+	wg.Wait()
+
+	for _, e := range ret {
+		if e == graphql.Null {
+			return graphql.Null
+		}
+	}
+
+	return ret
+}
+
 func (ec *executionContext) marshalNCenAlertTimeSeries2ᚕᚖgithubᚗcomᚋcensoredplanetᚋcpᚑapiᚋinternalᚋentitiesᚐCenAlertTimeSeriesᚄ(ctx context.Context, sel ast.SelectionSet, v []*entities.CenAlertTimeSeries) graphql.Marshaler {
 	ret := make(graphql.Array, len(v))
 	var wg sync.WaitGroup
@@ -10175,6 +10691,24 @@ func (ec *executionContext) marshalOInt2ᚖint(ctx context.Context, sel ast.Sele
 	_ = sel
 	_ = ctx
 	res := graphql.MarshalInt(*v)
+	return res
+}
+
+func (ec *executionContext) unmarshalOInt2ᚖint32(ctx context.Context, v any) (*int32, error) {
+	if v == nil {
+		return nil, nil
+	}
+	res, err := graphql.UnmarshalInt32(v)
+	return &res, graphql.ErrorOnPath(ctx, err)
+}
+
+func (ec *executionContext) marshalOInt2ᚖint32(ctx context.Context, sel ast.SelectionSet, v *int32) graphql.Marshaler {
+	if v == nil {
+		return graphql.Null
+	}
+	_ = sel
+	_ = ctx
+	res := graphql.MarshalInt32(*v)
 	return res
 }
 

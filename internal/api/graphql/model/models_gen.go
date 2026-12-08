@@ -8,7 +8,7 @@ import (
 
 // Inclusive date range. Dates must be in YYYY-MM-DD.
 type DateRange struct {
-	// Start date (YYYY-MM-DD).
+	// Format YYYY-MM-DD.
 	StartDate time.Time `json:"startDate"`
 	// End date (YYYY-MM-DD).
 	EndDate time.Time `json:"endDate"`

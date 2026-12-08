@@ -264,7 +264,7 @@ func (ch clickHouseRepository) Countries(ctx context.Context, startDate time.Tim
 
 func (ch clickHouseRepository) CenAlertTimeSeries(ctx context.Context, columns string, startDate, endDate string, country string) ([]*entities.CenAlertTimeSeries, error) {
 	query := fmt.Sprintf(
-		"SELECT %s FROM cenalert.series WHERE country = ? AND date BETWEEN ? AND ?",
+		"SELECT %s FROM cenalert.series WHERE country = ? AND date BETWEEN ? AND ? ORDER BY date",
 		columns,
 	)
 
@@ -318,15 +318,16 @@ func (ch clickHouseRepository) CenAlertCountries(ctx context.Context) ([]string,
 
 func (ch clickHouseRepository) CenAlertEvents(ctx context.Context, columns string, startDate, endDate string, country *string) ([]*entities.CenAlertEvents, error) {
 	query := fmt.Sprintf(
-		"SELECT %s FROM cenalert.events WHERE start BETWEEN ? AND ?",
+		"SELECT %s FROM cenalert.events WHERE start <= ? AND `end` >= ?",
 		columns,
 	)
-	params := []any{startDate, endDate}
+	params := []any{endDate, startDate}
 
 	if country != nil {
 		query += " AND country = ?"
 		params = append(params, *country)
 	}
+	query += " ORDER BY country, start"
 
 	rows, err := (*ch.client).Query(ctx, query, params...)
 	if err != nil {
